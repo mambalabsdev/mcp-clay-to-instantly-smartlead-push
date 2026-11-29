@@ -1,5 +1,7 @@
 # Sequencer Lead Push MCP Server
 
+[![Glama score](https://glama.ai/mcp/servers/mambalabsdev/mcp-clay-to-instantly-smartlead-push/badges/score.svg)](https://glama.ai/mcp/servers/mambalabsdev/mcp-clay-to-instantly-smartlead-push)
+
 <a href="https://mcprush.com/to/clay-to-instantly-smartlead-push-mcp?ref=badge"><img width="380" height="200" src="https://mcprush.com/badge/clay-to-instantly-smartlead-push-mcp/card.svg" alt="Clay To Instantly Smartlead Push MCP server" /></a>
 
 MCP server for the Mamba Labs [Sequencer Lead Push](https://apify.com/mambalabs/clay-to-instantly-smartlead-push) actor on Apify.
