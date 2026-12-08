@@ -1,6 +1,6 @@
 # Sequencer Lead Push MCP Server
 
-[![Glama score](https://glama.ai/mcp/servers/mambalabsdev/mcp-clay-to-instantly-smartlead-push/badges/score.svg)](https://glama.ai/mcp/servers/mambalabsdev/mcp-clay-to-instantly-smartlead-push)
+[![Glama score](https://glama.ai/mcp/servers/mambalabsdev/mcp-clay-to-instantly-smartlead-push/badges/score.svg)](https://glama.ai/mcp/servers/mambalabsdev/mcp-clay-to-instantly-smartlead-push) <a href="https://serverdex.io/server/com-mambabuilt-mcp-clay-to-instantly-smartlead-push?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Clay to Instantly Smartlead Push: listed on Serverdex" width="123" height="40" loading="lazy"></a>
 
 <a href="https://mcprush.com/to/clay-to-instantly-smartlead-push-mcp?ref=badge"><img width="380" height="200" src="https://mcprush.com/badge/clay-to-instantly-smartlead-push-mcp/card.svg" alt="Clay To Instantly Smartlead Push MCP server" /></a>
 
