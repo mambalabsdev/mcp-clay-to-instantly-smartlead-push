@@ -1,0 +1,48 @@
+{
+  "name": "mamba-clay-to-instantly-smartlead-push",
+  "displayName": "Sequencer Lead Push",
+  "version": "1.3.1",
+  "description": "MCP server for the Mamba Labs Sequencer Lead Push actor on Apify. Pushes enriched lead rows into an Instantly or Smartlead campaign with ICP score gating, deduplication and a zero-write dry run.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/clay-to-instantly-smartlead-push",
+  "repository": "https://github.com/mambalabsdev/mcp-clay-to-instantly-smartlead-push",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "instantly",
+    "smartlead",
+    "cold-email",
+    "outbound",
+    "lead-generation",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/clay-to-instantly-smartlead-push",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-clay-to-instantly-smartlead-push/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-clay-to-instantly-smartlead-push": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-clay-to-instantly-smartlead-push@1.3.1"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
