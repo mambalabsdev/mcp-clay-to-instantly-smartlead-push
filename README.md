@@ -46,6 +46,7 @@ Maps your column names onto the sequencer's field names, drops leads below your 
 | `min_icp_score` | number | no | Drop leads scoring below this. Default 0. |
 | `deduplicate` | boolean | no | Check the campaign first. Default true. |
 | `dry_run` | boolean | no | Preview without sending. Default false. |
+| `include_lead_results` | boolean | no | Add `lead_results`, one outcome and reason per input lead. Default false. Charges nothing extra. |
 | `field_mapping` | object | no | Override the default column map |
 | `custom_variables` | array | no | Extra columns to pass through |
 | `max_charge_usd` | number | no | Optional cost cap in USD for this run. The actor stops before an item that could take its charges past this amount. Omit to rely on the maximum cost per run set in Apify. |

@@ -200,7 +200,7 @@ server.registerTool(
   {
     title: "Push Leads to Sequencer",
     description:
-      "Push enriched lead rows into an existing Instantly, Smartlead, or HeyReach campaign. Maps common Clay column names onto each sequencer's own field names, optionally drops leads below a minimum ICP score, optionally deduplicates against the leads already in the destination campaign, and sends the rest in batches. Returns one flat summary row: how many leads were received, dropped for having no usable email, dropped by the ICP gate, dropped as duplicates, eligible, actually created by the sequencer, skipped by the sequencer, and failed, plus the vendor's own error message per failed address. The campaign must already exist; this does not create campaigns or write sequence copy. Set dry_run true to get back the exact request payload that would be sent without creating a single lead and without being charged, which is the safe way to check a mapping against a new campaign. Billing is per lead the sequencer confirms it created, so gated, duplicate, skipped, failed and dry-run leads are all free. Instantly uses API v2 and needs a v2 key; Smartlead uses API v1. Requires an APIFY_TOKEN and consumes Apify credits. This WRITES to your sequencer campaign unless dry_run is true.",
+      "Push enriched lead rows into an existing Instantly, Smartlead, or HeyReach campaign. Maps common Clay column names onto each sequencer's own field names, optionally drops leads below a minimum ICP score, optionally deduplicates against the leads already in the destination campaign, and sends the rest in batches. Returns one flat summary row: how many leads were received, dropped for having no usable email, dropped by the ICP gate, dropped as duplicates, eligible, actually created by the sequencer, skipped by the sequencer, and failed, plus the vendor's own error message per failed address, and, with include_lead_results true, one outcome and reason per input lead. The campaign must already exist; this does not create campaigns or write sequence copy. Set dry_run true to get back the exact request payload that would be sent without creating a single lead and without being charged, which is the safe way to check a mapping against a new campaign. Billing is per lead the sequencer confirms it created, so gated, duplicate, skipped, failed and dry-run leads are all free. Instantly uses API v2 and needs a v2 key; Smartlead uses API v1. Requires an APIFY_TOKEN and consumes Apify credits. This WRITES to your sequencer campaign unless dry_run is true.",
     annotations: {
       title: "Push Leads to Sequencer",
       readOnlyHint: false,
@@ -242,6 +242,10 @@ server.registerTool(
         .boolean()
         .optional()
         .describe("Run every step, return the exact payload that would be sent, and make zero write calls. Creates no leads and charges nothing. Default false."),
+      include_lead_results: z
+        .boolean()
+        .optional()
+        .describe("Add lead_results to the summary row: one {lead, outcome, reason} per input lead, such as sent, failed, already_in_campaign, below_min_score, or invalid. Default false. Charges nothing extra."),
       field_mapping: z
         .record(z.string())
         .optional()
@@ -252,7 +256,7 @@ server.registerTool(
         .describe("Extra column names to pass through as custom variables under their own name. Columns that are neither mapped nor listed here are dropped."),
     },
   },
-  async ({ sequencer, api_key, campaign_id, leads, dataset_id, min_icp_score, deduplicate, dry_run, field_mapping, custom_variables, max_charge_usd }) => {
+  async ({ sequencer, api_key, campaign_id, leads, dataset_id, min_icp_score, deduplicate, dry_run, include_lead_results, field_mapping, custom_variables, max_charge_usd }) => {
     const hasLeads = Array.isArray(leads) && leads.length > 0;
     const hasDataset = dataset_id !== undefined && dataset_id !== "";
     if (!hasLeads && !hasDataset) {
@@ -274,6 +278,7 @@ server.registerTool(
         min_icp_score,
         deduplicate,
         dry_run,
+        include_lead_results,
         field_mapping,
         custom_variables,
       }),
